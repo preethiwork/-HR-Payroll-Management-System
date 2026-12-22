@@ -1,0 +1,27 @@
+# Python virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secret files
+.env
+.env.*
+
+# VS Code settings
+.vscode/
+
+# Private credentials and passwords
+*credentials*
+*password*
+
+# Private data and reports
+*.csv
+*.pdf
+
+# Backup files
+*backup*
+
+# Log files
+*.log
