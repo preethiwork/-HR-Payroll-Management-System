@@ -889,3 +889,98 @@ ALTER TABLE payroll_runs
 USE hr_nexus;
 
 SHOW CREATE TABLE payroll_runs;
+
+USE hr_nexus;
+
+SHOW CREATE TABLE payroll_runs;
+
+USE hr_nexus;
+
+SHOW COLUMNS FROM payroll_runs
+WHERE Field IN (
+    'run_status',
+    'reviewed_by',
+    'reviewed_at',
+    'review_remarks'
+);
+
+USE hr_nexus;
+
+SELECT COLUMN_TYPE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'hr_nexus'
+  AND TABLE_NAME = 'payroll_runs'
+  AND COLUMN_NAME = 'run_status';
+
+SELECT
+    CONSTRAINT_NAME,
+    COLUMN_NAME,
+    REFERENCED_TABLE_NAME,
+    REFERENCED_COLUMN_NAME
+FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
+WHERE TABLE_SCHEMA = 'hr_nexus'
+  AND TABLE_NAME = 'payroll_runs'
+  AND COLUMN_NAME = 'reviewed_by';
+  
+  -- Check available databases
+SHOW DATABASES;
+USE hr_nexus;
+
+SHOW TABLES;
+
+-- ============================================
+-- HR NEXUS DATABASE VERIFICATION
+-- ============================================
+
+-- 1. Check MySQL Server version
+SELECT VERSION() AS mysql_version;
+
+-- 2. Display all available databases
+SHOW DATABASES;
+
+-- 3. Select the HR database
+USE hr_nexus;
+
+-- 4. Display all tables
+SHOW TABLES;
+
+-- 5. Count the total number of tables
+SELECT COUNT(*) AS total_tables
+FROM information_schema.tables
+WHERE table_schema = 'hr_nexus';
+
+-- 6. Display table names and storage engines
+SELECT
+    TABLE_NAME,
+    ENGINE,
+    TABLE_ROWS
+FROM information_schema.tables
+WHERE TABLE_SCHEMA = 'hr_nexus';
+
+-- 7. Display columns of every table
+SELECT
+    TABLE_NAME,
+    COLUMN_NAME,
+    COLUMN_TYPE,
+    IS_NULLABLE,
+    COLUMN_KEY
+FROM information_schema.columns
+WHERE TABLE_SCHEMA = 'hr_nexus'
+ORDER BY TABLE_NAME, ORDINAL_POSITION;
+
+-- 8. Check database size
+SELECT
+    ROUND(SUM(DATA_LENGTH + INDEX_LENGTH) / 1024 / 1024, 2)
+    AS database_size_MB
+FROM information_schema.tables
+WHERE TABLE_SCHEMA = 'hr_nexus';
+
+-- 9. Check current database
+SELECT DATABASE() AS selected_database;
+
+-- ============================================
+-- END OF VERIFICATION
+-- ============================================
+
+
+
