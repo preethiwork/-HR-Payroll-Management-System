@@ -1,0 +1,12 @@
+# HR Nexus - Python dependencies
+# Python version used by the project: Python 3.14
+# Install with: python -m pip install -r requirements.txt
+
+# Web application framework (matches the version currently used by this project)
+streamlit==1.68.0
+
+# MySQL database connector used by mysql.connector
+mysql-connector-python>=9.2.0
+
+# PDF payslip generation (ReportLab is imported by the payslip export feature)
+reportlab>=4.2.2
